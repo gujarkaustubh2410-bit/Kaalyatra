@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Swarajya Yatra: Shivaji Maharaj ka Kaal</title>
+<meta name="author" content="Kaustubh Prakash Gujar">
+<meta name="claude:search" content="Interactive Hinglish story game set in the era of Chhatrapati Shivaji Maharaj. A boy from 2026 travels back in time and makes choices that change his Vishwas (trust) and Gyan (knowledge). Season 1 is playable with four chapters; seasons 2 and 3 are locked. Dark, mobile-friendly text adventure.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6efe2;--card:#fffaf0;--tx:#2b1d0e;--mu:#7a6650;--ac:#c2410c;--ac2:#0f766e;--bd:#e3d3b8;--me:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140d06;--card:#201509;--tx:#f7ead6;--mu:#b39b7c;--ac:#fb923c;--ac2:#5eead4;--bd:#3d2b16;--me:#9a3412}}
+:root[data-theme="dark"]{--bg:#140d06;--card:#201509;--tx:#f7ead6;--mu:#b39b7c;--ac:#fb923c;--ac2:#5eead4;--bd:#3d2b16;--me:#9a3412}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;padding:12px}
+.stage{width:100%;max-width:680px;display:flex;flex-direction:column;gap:10px;height:100%}
+h1{font-size:1.35rem;color:var(--ac)}
+.sub{color:var(--mu);font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:700 .8rem system-ui,sans-serif;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--card)}
+.tab{font:600 .8rem system-ui,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tab[disabled]{opacity:.5;cursor:default}
+.bar{height:5px;background:var(--bd);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.b{max-width:92%;padding:10px 13px;border-radius:12px;border:1px solid var(--bd);line-height:1.55;font-size:.98rem;animation:in .3s both}
+.b.me{align-self:flex-end;background:var(--me);color:#fff;border-color:transparent}
+.b.ch{align-self:stretch;max-width:100%;text-align:center;font-weight:700;color:var(--ac)}
+.b.fact{align-self:stretch;max-width:100%;font-size:.88rem;color:var(--ac2);border-style:dashed}
+.b.end{align-self:stretch;max-width:100%;text-align:center;font-weight:700;color:var(--ac2)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ch{display:flex;flex-direction:column;gap:7px}
+.cb{font:600 .95rem Georgia,serif;text-align:left;padding:11px 13px;border-radius:11px;border:1px solid var(--ac);background:var(--card);color:var(--tx);cursor:pointer}
+.cb:active{background:var(--bd)}
+.ft{display:flex;justify-content:space-between;gap:8px;font:.75rem system-ui,sans-serif;color:var(--mu);flex-wrap:wrap}
+.ft button{font:inherit;color:var(--ac);background:none;border:0;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<main class="stage">
+<div class="row" style="justify-content:space-between"><h1>Swarajya Yatra</h1><div class="row"><span class="chip" id="t">Vishwas 0</span><span class="chip" id="g">Gyan 0</span></div></div>
+<p class="sub">Ek ladka 2026 se Shivaji Maharaj ke kaal mein. Jaano aur mehsoos karo ki us samay log kaise jeete the.</p>
+<div class="row" id="seasons"></div>
+<div class="sub" id="chapBadge"></div>
+<div class="bar"><i id="pr"></i></div>
+<div id="log" aria-live="polite"></div>
+<div id="ch"></div>
+<div class="ft"><span>Created by Kaustubh Prakash Gujar • Progress auto-save hoti hai</span><span><button id="skip">Text tez karo</button> · <button id="rs">Restart</button></span></div>
+</main>
+<script>
+var KEY="swarajya_s1_v1";
+// Node: [lines, choices]. Choice: [text, next, Vishwas, Gyan]. "FACT:" lines are history notes. "#" = chapter title.
+var S1={
+a1:[["# Adhyay 1: Sahyadri ka Gaon","FACT: Is kahani ka ladka Aarav aur gaon ke kai paatr kalpanik hain. Tithiyan aur ghatnayein itihaas ki kitabon aur sources se li gayi hain, jo “Itihaas” ke dibbon mein dikhayi jaati hain.","Raat bhar Pune mein Itihaas ka test padhne ke baad Aarav ka phone 1% par tha. Achanak aankhon ke saamne tez roshni.","Aankh khuli toh woh ek paharon ke beech gaon ke bahar khada tha. Mitti ke ghar, bailgaadi, aur door tak sahyadri ki kaali chattanein. Hawa mein dhuan aur gobar ki mehak.","Ek budhi aaji ne use dekha. “Kon aahes re baba? Itke ajeeb kapde? Bhookha dikhta hai, chal andar.”"],[["Aaji ke saath ghar mein jao","a2",1,0],["Pehle gaon ki taraf dekho, sab samjho","a2",0,1]]],
+a2:[["Aaji ne bhakri aur thecha (hari mirch ki chutney) thama diya. Chulhe ke paas bitha kar boli: “Pehle pet bhar, phir sawaal.”","Aarav ne dekha: na bijli, na nal. Ek ladki door ke kuen se do ghade paani sar par uthaye aa rahi thi.","FACT: Us kaal mein zyadatar log kisaan the. Barish par jeevan nirbhar tha, aur kai ilaakon mein hukumat badalti rehti thi.","Gaon ka patil Aarav ko dekhne aaya. “Tum shatru ke guptchar ho?”"],[["“Nahi, main raasta bhatak gaya hoon.” (sach bolo)","a3",1,0],["Aaji aur ladki ki madad karke apna bharosa dikhao","a3",2,0],["Chup raho aur patil ke sawaal sunte raho","a3",0,1]]],
+a3:[["Patil ne kaha: “Aaj raat Raireshwar ke raaste se ek jatha nikal raha hai. Raje ke sipahi. Tum unke saath chalo, wahin faisla hoga.”","Raat ko Aarav mashaal ki roshni mein dusre gaon ke naujawanon ke saath chala. Sab chup the, par aankhon mein ek ajeeb chamak thi.","Ek naujawan, Raghoba naam ke, ne kaha: “Hum Raje ke saath hain. Kyunki wohi sabke liye sochte hain, sirf ek jaat ya ek gaon ke liye nahi.”"],[["“Aap darte nahi?”","a4",0,1],["“Raje kaun hain? Mujhe bataiye.”","a4",0,2]]],
+a4:[["Raghoba hansa. “Dar toh lagta hai. Par jab koi kahe ki yeh dharti hamari bhi hai, toh dar ke saath himmat bhi aa jaati hai.”","FACT: Shivaji Maharaj ka janm Shivneri qile par hua. Adhikaantar itihaaskaar 19 February 1630 ko maante hain; kuch log paramparik tithi 10 April 1627 maante hain; Jedhe shakavali ke aadhar par 1630 ko tarjeeh di jaati hai. Naam Shivai Devi ke naam par pada, aur maa Jijabai ne unka paalan-poshan kiya.","Subah ki roshni mein ek chhoti si tukdi Raireshwar mandir ke saamne ruki. Ek tezasvi kishor, pandrah-solah saal ka, mandir mein khada tha. Shivaji Maharaj."],[["Door se chupchap dekho","b1",0,2],["Aage badhkar naman karo","b1",2,0]]],
+b1:[["# Adhyay 2: Raireshwar ki Shapath","Kishor Shivaji Maharaj ke saath unke Mavle saathi the. Aage chalkar unke samarpit saathiyon mein Tanaji Malusare, Baji Prabhu, Murarbaji aur Yesaji Kank jaane gaye. Sab ne Raireshwar ke Shivling ke saamne haath jode.","“Hum yeh swarajya apne liye nahi, sabke liye banayenge,” Shivaji Maharaj ne dheere se kaha. “Jo bhi is dharti ke saath imaandaari se khada hoga, woh hamara.”","FACT: Maanyata hai ki 1645 ke aaspaas Raireshwar mandir mein Shivaji Maharaj aur saathiyon ne swarajya ki shapath li. Sateek tithi par itihaaskaaron mein matbhed hai."],[["Ek ajnabi ki tarah sirf dekho aur seekho","b2",0,2],["Himmat karke poochho: “Aap itne chhote hokar itna bada sapna kaise dekh pa rahe hain?”","b2",2,1]]],
+b2:[["Shivaji Maharaj ne Aarav ki taraf dekha. “Tum doosri duniya ke ho. Tumhare yahan sapne bade dekhne ki izzat milti hai?”","Aarav ko apne school ke dost yaad aaye, jo kehte the “yeh mujhse nahi hoga.”"],[["“Kuch jagah milti hai, kuch jagah log has dete hain.”","b3",1,1],["“Mujhe nahi pata. Par aapko sunkar main bhi sochne laga.”","b3",2,0]]],
+b3:[["Shivaji Maharaj ne sipahiyon ke saath baith kar bhakri khayi. Mavle bole: “Raja hum mein se ek hai.”","1646 mein Bijapur darbar ki uthal-puthal ke beech Torna qila Shivaji Maharaj ke haath aaya. Wahan se dhan mila, jisse Rajgad ka nirman shuru hua.","FACT: Shivaji Maharaj ne Torna qila Bijapur ke kiledar se kisi yukti se hasil kiya (aam taur par 1646 batayi jaati hai). Wahan khazana mila, jisse paas ki pahadi par naya qila (Rajgad) banwaya gaya. Us samay Adilshah ki beemari se Bijapur darbar mein uthal-puthal thi."],[["Mavle sipahiyon ke saath unka khaana khao aur baatein suno","c1",2,0],["Rajgad ke nirman mein mazdooron ki madad karo","c1",1,1]]],
+c1:[["# Adhyay 3: Afzal Khan ka Sandesh","Saal 1659. Bijapur ka senapati Afzal Khan bade lashkar ke saath aa raha tha. Gaon-gaon mein dar fail gaya. Aarav ne kai kisaan parivaron ko apna samaan bandhte dekha.","Ek budhe kisaan ne kaha: “Jab haathi chalte hain, ghaas dabti hai. Hum ghaas hain, baba.”"],[["“Par ghaas bhi dubara ugti hai.”","c2",2,0],["Kisaan ke saath unka samaan uthane mein madad karo","c2",2,0],["Poochho ki Raje kya karenge","c2",0,2]]],
+c2:[["Shivaji Maharaj ne apne sabhi saathiyon ko bulaya. Koi chahta tha ki seedhe ladai ho. Koi sandhi chahta tha.","Aarav ne dekha: Shivaji Maharaj ne sabki baat poori suni, phir kuch der chup rahe.","FACT: July 1659 mein Shivaji Maharaj Rajgad se Pratapgad aaye. Pratapgad 1656 mein banaya gaya tha. Afzal Khan ne Wai se sandesh bheje aur mulaqaat Pratapgad ke neeche tay hui."],[["Maharaj ke saamne apni raay do: “Shayad pehle mulaqaat karke unka irada samjha jaaye.”","c3",1,2],["Chup rahkar sunna","c3",0,2]]],
+c3:[["10 November 1659 ko Pratapgad ke neeche mulaqaat tay hui. Tay hua ki dono sirf talwaar ke saath aayenge, aur saath mein ek-ek anuchar.","Aarav ko kinare par rakha gaya. Door se usne dekha: Shivaji Maharaj ne kapde ke neeche kavach aur wagh-nakh (nakhoon jaise hathiyaar) chhupaye the.","FACT: Mulaqaat 10 November 1659 ko Pratapgad ke neeche hui (yeh puraani Julian tithi hai; Gregorian mein 20 November). Sources ke anusaar Shivaji Maharaj ne kavach aur wagh-nakh chhupaye the, aur Afzal Khan ki mauth ho gayi. Ghatna ke vivaran par itihaaskaaron mein matbhed hai; Jadunath Sarkar jaise itihaaskaar maante hain ki Khan ki bhi daga ki yojna thi. Iske baad Javali ke jangal mein Maratha sena ne Bijapur ki sena ko haraya."],[["Dar kar aankhein band kar lo","d1",0,1],["Saans rokkar sab kuch yaad karo, taaki baad mein log sach jaan sakein","d1",1,2]]],
+d1:[["# Adhyay 4: Jeet ke baad","Yudh khatam hua. Bhaagte hue Bijapur ke sainik ghaayal pade the. Aarav ne dekha ki Maratha sipahi unhe paani pila rahe the.","“Jo hathiyaar daal de, use maaro mat,” ek senapati ne kaha. “Yeh Raje ka hukum hai.”","FACT: Lok Sabha Sachivalaya ke prakashan ke anusaar Shivaji Maharaj ne auraton ke samman ke sakht aadesh diye the. Unke kadhe aalochak Mughal itihaaskaar Khafi Khan ne bhi likha ki Shivaji Maharaj masjidon ko nuksaan se bachate the, Quran ka aadar karte the, aur pakdi gayi Muslim mahilaon ko sharan dekar unke parivaar ko lauta dete the. Afzal Khan ko Pratapgad ke neeche samman se dafnaya gaya, jahan unka maqbara aaj bhi hai."],[["Ghaayal sainikon ko patti baandhne mein madad karo","d2",2,0],["Poochho: “Aapke Raje dushman ke saath bhi aisa kyun karte hain?”","d2",1,2]]],
+d2:[["Ek buzurg sipahi ne kaha: “Raja woh jo jeet ke baad bhi insaan rahe. Yudh sirf talwaar se nahi, imaan se bhi jeeta jaata hai.”","FACT: Lok Sabha Sachivalaya ke prakashan ke anusaar Swarajya mein sthaaniya Muslimon ko sewa mein liya gaya, khaaskar nausena aur ghudsawaar dal mein. Angrezi records ke anusaar Daulat Khan aur Darya Sarang unke jahazi bede ke senapati the.","Phone ki jeb mein halki si roshni chamki. Ghar ka darwaza kholne ko tayyar tha."],[["Ek raat aur ruko, aur seekho","d3",1,1],["Ghar lautne ke liye roshni ki taraf badho","END",0,0]]],
+d3:[["Aarav ne ek aur raat ruk kar gaon ke tyohaar ki taiyari dekhi. Sab ek hi chulhe ke paas baithe, bhakri aur chutney ek-dusre mein baant rahe the.","Aisa apnapan Aarav ne pehle kam hi mehsoos kiya tha.","Aur phir roshni ne use bula liya."],[["Roshni mein kadam rakho","END",0,0]]]
+};
+var ENDS=[
+ [9,"Season 1: Maharaj ka Saathi. Tumne dekha, suna aur logon ke saath khade hue. Season 2 mein Panhala aur Pavankhind ki kahani tumhara intezaar kar rahi hai."],
+ [5,"Season 1: Mavle ka Mitra. Tumne bahut kuch seekha. Agli baar aur gehre utro."],
+ [0,"Season 1: Ajnabi Musafir. Yeh sirf shuruaat thi. Dobara khelo aur alag raaste chuno."]
+];
+var SEASONS=[["Season 1","Shapath aur Pratapgad",true],["Season 2","Panhala aur Pavankhind (jald)",false],["Season 3","Rajyabhishek (jald)",false]];
+var log=document.getElementById("log"),chEl=document.getElementById("ch"),P={T:0,G:0,n:"a1"},fast=false,timers=[];
+function bub(x,c){var d=document.createElement("div");d.className="b "+(c||"");d.textContent=x;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function stats(){document.getElementById("t").textContent="Vishwas "+P.T;document.getElementById("g").textContent="Gyan "+P.G}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function clr(){while(timers.length)clearTimeout(timers.pop())}
+function prog(k){var order=["a1","b1","c1","d1"],keys=Object.keys(S1),pos=keys.indexOf(k);
+ var pct=Math.round(((pos+1)/keys.length)*100);document.getElementById("pr").style.width=pct+"%";
+ var ch=1;for(var j=0;j<order.length;j++){if(keys.indexOf(order[j])<=pos)ch=j+1}
+ document.getElementById("chapBadge").textContent="Season 1 • Adhyay "+ch+" of 4"}
+function show(k){clr();chEl.innerHTML="";P.n=k;save();prog(k);
+ var d=S1[k],L=d[0],i=0,delay=fast?50:300;
+ (function nx(){if(i<L.length){var x=L[i++];
+ if(x.slice(0,2)==="# ")bub(x.slice(2),"ch");else if(x.slice(0,5)==="FACT:")bub("Itihaas: "+x.slice(5).trim(),"fact");else bub(x);
+ timers.push(setTimeout(nx,delay))}else choices(d[1])})()}
+function choices(c){c.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="cb";b.textContent=o[0];
+ b.onclick=function(){bub(o[0],"me");P.T+=o[2];P.G+=o[3];stats();if(o[1]==="END")fin();else show(o[1])};chEl.appendChild(b)})}
+function fin(){clr();chEl.innerHTML="";document.getElementById("pr").style.width="100%";
+ var s=P.T+P.G,e=ENDS[2];for(var i=0;i<ENDS.length;i++){if(s>=ENDS[i][0]){e=ENDS[i];break}}
+ bub("Vishwas "+P.T+" • Gyan "+P.G,"ch");bub(e[1],"end");bub("Itihaas ke strot: Lok Sabha Sachivalaya, Chhatrapati Shivaji Maharaj (April 2003, Babasaheb Purandare ki salaah se). Is mein diye gaye granthon mein Jadunath Sarkar, N. S. Takakhav, N. H. Kulkarni aur M. B. Deopujari shamil hain. Tithiyon par jahan matbhed hai, wahan khel mein wahi likha gaya hai.","fact");
+ var b=document.createElement("button");b.className="cb";b.type="button";b.textContent="Season 1 dobara khelo";b.onclick=restart;chEl.appendChild(b);
+ try{localStorage.removeItem(KEY)}catch(e){}}
+function restart(){clr();log.innerHTML="";P={T:0,G:0,n:"a1"};stats();show("a1")}
+(function(){var s=document.getElementById("seasons");SEASONS.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.className="tab"+(i===0?" on":"");b.textContent=x[0]+(x[2]?"":" 🔒");b.title=x[1];if(!x[2])b.disabled=true;s.appendChild(b)})})();
+document.getElementById("skip").onclick=function(){fast=!fast;this.textContent=fast?"Normal speed":"Text tez karo"};
+document.getElementById("rs").onclick=restart;
+var sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+stats();
+if(sv&&sv.n&&S1[sv.n]&&sv.n!=="a1"){P=sv;stats();bub("Pichhla khel mila. Wahin se aage badhna hai?");
+ var y=document.createElement("button");y.className="cb";y.type="button";y.textContent="Haan, jaari rakho";y.onclick=function(){log.innerHTML="";show(P.n)};chEl.appendChild(y);
+ var z=document.createElement("button");z.className="cb";z.type="button";z.textContent="Naya khel";z.onclick=restart;chEl.appendChild(z)}
+else show("a1");
+</script>
+</body>
+</html>
